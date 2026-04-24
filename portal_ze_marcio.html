@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal do Aluno — José Márcio Pires</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F3;
+  --white: #FFFFFF;
+  --grafite: #1A1A1A;
+  --grafite2: #2E2E2E;
+  --cinza: #6B6B6B;
+  --cinza-claro: #E8E6E1;
+  --cinza-fundo: #EEECEA;
+  --dourado: #B8960C;
+  --dourado-bg: rgba(184,150,12,0.08);
+  --azul: #1E3A5F;
+  --verde: #1A6B45;
+  --verde-bg: rgba(26,107,69,0.09);
+  --amarelo: #8C5A00;
+  --amarelo-bg: rgba(140,90,0,0.08);
+  --vermelho: #B01C1C;
+  --vermelho-bg: rgba(176,28,28,0.08);
+  --r: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { background:var(--bg); color:var(--grafite); font-family:'Outfit',sans-serif; font-size:14px; line-height:1.5; min-height:100vh; }
+
+.header { background:linear-gradient(135deg, #1A2A1A 0%, #2D5A2D 100%); padding:28px 20px 24px; position:relative; overflow:hidden; }
+.header::after { content:''; position:absolute; right:-40px; bottom:-40px; width:180px; height:180px; border-radius:50%; border:36px solid rgba(255,255,255,0.05); pointer-events:none; }
+.brand { font-size:9px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:2px; }
+.brand-name { font-size:11px; font-weight:500; color:rgba(255,255,255,0.75); margin-bottom:22px; }
+.profile-row { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+.avatar { width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.3); display:flex; align-items:center; justify-content:center; font-family:'Instrument Serif',serif; font-size:22px; color:#fff; flex-shrink:0; }
+.profile-info h1 { font-size:19px; font-weight:700; color:#fff; line-height:1.2; }
+.profile-info p { font-size:12px; color:rgba(255,255,255,0.6); margin-top:2px; }
+.header-tags { display:flex; gap:8px; flex-wrap:wrap; }
+.htag { font-size:11px; font-weight:600; padding:5px 12px; border-radius:20px; }
+.htag-white { background:rgba(255,255,255,0.12); color:rgba(255,255,255,0.85); border:1px solid rgba(255,255,255,0.18); }
+.htag-green { background:rgba(26,107,69,0.4); color:#7DEBB0; border:1px solid rgba(26,107,69,0.45); }
+.htag-yellow { background:rgba(140,90,0,0.4); color:#FFD080; border:1px solid rgba(140,90,0,0.45); }
+.htag-red { background:rgba(176,28,28,0.4); color:#FFA0A0; border:1px solid rgba(176,28,28,0.45); }
+
+.tabs { display:flex; background:var(--white); border-bottom:1px solid var(--cinza-claro); overflow-x:auto; scrollbar-width:none; position:sticky; top:0; z-index:50; box-shadow:0 1px 6px rgba(0,0,0,0.06); }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:none; padding:13px 16px; background:none; border:none; border-bottom:2px solid transparent; font-family:'Outfit',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.8px; text-transform:uppercase; color:var(--cinza); cursor:pointer; white-space:nowrap; transition:color 0.2s,border-color 0.2s; margin-bottom:-1px; }
+.tab.active { color:#2D5A2D; border-bottom-color:#2D5A2D; }
+
+.sec { display:none; padding:16px; }
+.sec.active { display:block; }
+
+.card { background:var(--white); border-radius:var(--r); padding:18px; margin-bottom:12px; border:1px solid var(--cinza-claro); }
+.card-title { font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--cinza); margin-bottom:14px; display:flex; align-items:center; gap:7px; }
+
+.class-bloco { border-radius:var(--r); padding:16px 18px; margin-bottom:10px; border-left:5px solid; }
+.class-bloco.verde { background:var(--verde-bg); border-color:var(--verde); }
+.class-bloco.amarelo { background:var(--amarelo-bg); border-color:var(--amarelo); }
+.class-bloco.vermelho { background:var(--vermelho-bg); border-color:var(--vermelho); }
+.class-bloco-label { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px; }
+.verde .class-bloco-label { color:var(--verde); }
+.amarelo .class-bloco-label { color:var(--amarelo); }
+.vermelho .class-bloco-label { color:var(--vermelho); }
+.class-bloco-titulo { font-size:15px; font-weight:700; margin-bottom:4px; }
+.verde .class-bloco-titulo { color:var(--verde); }
+.amarelo .class-bloco-titulo { color:var(--amarelo); }
+.vermelho .class-bloco-titulo { color:var(--vermelho); }
+.class-bloco-desc { font-size:12px; color:var(--cinza); line-height:1.6; }
+
+.alerta-box { border-radius:var(--r); padding:16px 18px; margin-bottom:12px; border:1px solid; display:flex; gap:12px; align-items:flex-start; }
+.alerta-box.red { background:var(--vermelho-bg); border-color:rgba(176,28,28,0.25); }
+.alerta-box.green { background:var(--verde-bg); border-color:rgba(26,107,69,0.25); }
+.alerta-box.yellow { background:var(--amarelo-bg); border-color:rgba(140,90,0,0.25); }
+.alerta-box-icon { font-size:20px; flex-shrink:0; }
+.alerta-box-body h3 { font-size:13px; font-weight:700; margin-bottom:3px; }
+.red .alerta-box-body h3 { color:var(--vermelho); }
+.green .alerta-box-body h3 { color:var(--verde); }
+.yellow .alerta-box-body h3 { color:var(--amarelo); }
+.alerta-box-body p { font-size:12px; color:var(--cinza); line-height:1.5; }
+
+.mgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mcard { background:var(--cinza-fundo); border-radius:12px; padding:14px; border:1px solid var(--cinza-claro); }
+.mcard-label { font-size:9px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--cinza); margin-bottom:6px; }
+.mcard-value { font-size:26px; font-weight:700; letter-spacing:-0.5px; color:var(--grafite); line-height:1; }
+.mcard-sub { font-size:11px; color:var(--cinza); margin-top:4px; }
+.pill { display:inline-block; font-size:10px; font-weight:700; padding:2px 9px; border-radius:20px; margin-top:6px; }
+.pill-green { background:var(--verde-bg); color:var(--verde); border:1px solid rgba(26,107,69,0.2); }
+.pill-yellow { background:var(--amarelo-bg); color:var(--amarelo); border:1px solid rgba(140,90,0,0.2); }
+.pill-red { background:var(--vermelho-bg); color:var(--vermelho); border:1px solid rgba(176,28,28,0.2); }
+
+.seg-wrap { display:flex; flex-direction:column; gap:12px; }
+.seg-label-row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+.seg-name { font-size:12px; font-weight:600; color:var(--grafite2); }
+.seg-value { font-size:13px; font-weight:700; }
+.seg-bar-bg { height:10px; background:var(--cinza-claro); border-radius:5px; overflow:hidden; }
+.seg-bar-fill { height:100%; border-radius:5px; }
+
+.chart-wrap { overflow-x:auto; scrollbar-width:none; }
+.chart-wrap::-webkit-scrollbar { display:none; }
+.grid-line { stroke:#E8E6E1; stroke-width:1; }
+
+.sem-dots { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.sem-dot { width:16px; height:16px; border-radius:50%; opacity:0.2; }
+.sem-dot.on { opacity:1; box-shadow:0 0 8px currentColor; }
+.sem-dot.green { background:#1A6B45; color:#1A6B45; }
+.sem-dot.yellow { background:#B8720C; color:#B8720C; }
+.sem-dot.red { background:#B01C1C; color:#B01C1C; }
+.sem-label { font-size:11px; font-weight:700; margin-left:4px; }
+.sem-label.red { color:var(--vermelho); }
+.sem-label.yellow { color:var(--amarelo); }
+.sem-label.green { color:var(--verde); }
+.progress-bg { height:10px; background:var(--cinza-claro); border-radius:5px; overflow:hidden; margin-top:6px; }
+.progress-fill { height:100%; border-radius:5px; }
+.progress-labels { display:flex; justify-content:space-between; font-size:10px; color:var(--cinza); margin-bottom:4px; }
+
+.comp-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.comp-col { padding:14px; }
+.comp-col.col1 { background:var(--cinza-fundo); border-radius:var(--r) 0 0 var(--r); border:1px solid var(--cinza-claro); }
+.comp-col.col2 { background:#fff; border-radius:0 var(--r) var(--r) 0; border:1px solid rgba(26,107,69,0.25); border-left:3px solid var(--verde); }
+.comp-label { font-size:9px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--cinza); margin-bottom:10px; }
+.comp-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid rgba(0,0,0,0.05); }
+.comp-row:last-child { border-bottom:none; }
+.comp-name { font-size:11px; color:var(--cinza); }
+.comp-val { font-size:13px; font-weight:700; color:var(--grafite); }
+.comp-val.green { color:var(--verde); }
+.comp-val.yellow { color:var(--amarelo); }
+.comp-val.red { color:var(--vermelho); }
+
+.timeline { position:relative; padding-left:28px; }
+.timeline::before { content:''; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:linear-gradient(to bottom,#2D5A2D,var(--cinza-claro)); border-radius:2px; }
+.tl-item { position:relative; padding-bottom:24px; }
+.tl-item:last-child { padding-bottom:0; }
+.tl-dot { position:absolute; left:-24px; top:3px; width:16px; height:16px; border-radius:50%; background:var(--white); border:2px solid #2D5A2D; display:flex; align-items:center; justify-content:center; }
+.tl-dot.now { background:#2D5A2D; }
+.tl-dot-inner { width:6px; height:6px; border-radius:50%; background:#2D5A2D; }
+.tl-date { font-size:9px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#2D5A2D; margin-bottom:4px; }
+.tl-title { font-size:13px; font-weight:600; color:var(--grafite); margin-bottom:8px; }
+.tl-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:11px; padding:3px 10px; border-radius:20px; background:var(--cinza-fundo); border:1px solid var(--cinza-claro); color:var(--grafite2); font-weight:500; }
+
+.ptable { width:100%; border-collapse:collapse; font-size:12px; }
+.ptable th { text-align:left; font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--cinza); padding:8px 6px 8px 0; border-bottom:2px solid var(--cinza-claro); font-weight:600; }
+.ptable td { padding:9px 6px 9px 0; border-bottom:1px solid var(--cinza-fundo); color:var(--grafite2); }
+.ptable td.green { color:var(--verde); font-weight:600; }
+.ptable td.yellow { color:var(--amarelo); font-weight:600; }
+.ptable td.red { color:var(--vermelho); font-weight:600; }
+
+.conquista { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--cinza-fundo); }
+.conquista:last-child { border-bottom:none; }
+.c-icon { font-size:26px; flex-shrink:0; }
+.c-body { flex:1; }
+.c-body h3 { font-size:13px; font-weight:600; color:var(--grafite); margin-bottom:2px; }
+.c-body p { font-size:11px; color:var(--cinza); }
+.c-delta { text-align:right; flex-shrink:0; }
+.c-big { font-family:'Instrument Serif',serif; font-size:22px; color:var(--verde); line-height:1; }
+.c-sub { font-size:10px; color:var(--cinza); margin-top:2px; }
+.meta-item { display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--cinza-fundo); }
+.meta-item:last-child { border-bottom:none; }
+.meta-body { flex:1; }
+.meta-body h3 { font-size:13px; font-weight:600; color:var(--grafite); margin-bottom:2px; }
+.meta-body p { font-size:11px; color:var(--cinza); }
+.meta-num { font-family:'Instrument Serif',serif; font-size:22px; color:var(--dourado); text-align:right; flex-shrink:0; }
+
+.footer { padding:20px; text-align:center; border-top:1px solid var(--cinza-claro); background:var(--white); }
+.footer p { font-size:10px; color:var(--cinza); line-height:1.8; }
+.footer strong { color:#2D5A2D; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.sec.active>*{animation:fadeUp 0.35s ease both}
+.sec.active>*:nth-child(2){animation-delay:0.05s}
+.sec.active>*:nth-child(3){animation-delay:0.10s}
+.sec.active>*:nth-child(4){animation-delay:0.15s}
+.sec.active>*:nth-child(5){animation-delay:0.20s}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="brand">Sistema Vitalidade Inteligente 40+™</div>
+  <div class="brand-name">Sherley Ferreira — Consultora de Desempenho</div>
+  <div class="profile-row">
+    <div class="avatar">JM</div>
+    <div class="profile-info">
+      <h1>José Márcio H. Pires</h1>
+      <p>66 anos · 179cm · Objetivo: Redução abdominal e ganho muscular</p>
+    </div>
+  </div>
+  <div class="header-tags">
+    <span class="htag htag-white">3 Avaliações</span>
+    <span class="htag htag-green">✅ −8,5kg desde 2022</span>
+    <span class="htag htag-red">⚠ Cintura subiu +4cm</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="show('geral',this)">Visão Geral</button>
+  <button class="tab" onclick="show('composicao',this)">Composição</button>
+  <button class="tab" onclick="show('classificacoes',this)">Classificações</button>
+  <button class="tab" onclick="show('evolucao',this)">Evolução</button>
+  <button class="tab" onclick="show('conquistas',this)">Conquistas</button>
+</div>
+
+<!-- VISÃO GERAL -->
+<div class="sec active" id="sec-geral">
+
+  <!-- Conquista grande -->
+  <div class="alerta-box green">
+    <div class="alerta-box-icon">🏆</div>
+    <div class="alerta-box-body">
+      <h3>Transformação em 3,5 anos — Resultado Real</h3>
+      <p>De 94,5kg e cintura de 105cm (2022) para 86kg e 98cm (2026). Perdeu <strong>8,5kg</strong>, eliminou <strong>6,31kg de gordura</strong> e reduziu a gordura excedente de <strong>16,62kg para 10,73kg</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Alerta recente -->
+  <div class="alerta-box yellow">
+    <div class="alerta-box-icon">⚠️</div>
+    <div class="alerta-box-body">
+      <h3>Sinal de Atenção — Últimos 4 Meses</h3>
+      <p>Entre dez/25 e abr/26 a cintura subiu <strong>+4cm</strong> (94→98cm) e a gordura aumentou levemente (+1,4kg). Massa magra caiu 2,4kg. Exige atenção e ajuste no programa.</p>
+    </div>
+  </div>
+
+  <!-- Classificações OMS -->
+  <div class="card">
+    <div class="card-title">🚦 Classificações OMS — Abr/2026</div>
+
+    <div class="class-bloco vermelho">
+      <div class="class-bloco-label">Circunferência da Cintura — OMS (Masculino)</div>
+      <div class="class-bloco-titulo">🔴 RISCO ALTO — 98cm</div>
+      <div class="class-bloco-desc">Limite de risco alto: <strong>102cm</strong>. Limite de risco moderado: 94cm. Estava em 94cm em dez/25 — subiu 4cm. Ainda 4cm abaixo do risco alto, mas tendência revertida.<br>🟢 Normal: &lt;94cm &nbsp;|&nbsp; 🟡 Moderado: 94–102cm &nbsp;|&nbsp; 🔴 Alto: &gt;102cm</div>
+    </div>
+
+    <div class="class-bloco amarelo">
+      <div class="class-bloco-label">IMC — OMS</div>
+      <div class="class-bloco-titulo">⚠ EXCESSO DE PESO — IMC 26,84</div>
+      <div class="class-bloco-desc">Era 29,50 em nov/22 — melhora significativa. Meta: IMC 25,6 com peso de 82kg.<br>🟢 Normal: 18,5–24,9 &nbsp;|&nbsp; 🟡 Excesso: 25–29,9 &nbsp;|&nbsp; 🔴 Obesidade I: ≥30</div>
+    </div>
+
+    <div class="class-bloco amarelo">
+      <div class="class-bloco-label">RCQ — Relação Cintura/Quadril</div>
+      <div class="class-bloco-titulo">⚠ RISCO MODERADO — RCQ 0,95</div>
+      <div class="class-bloco-desc">Era 0,90 (limite Baixo/Moderado) em dez/25. Subiu para 0,95 — reflexo do aumento da cintura.<br>🟢 Baixo: &lt;0,90 &nbsp;|&nbsp; 🟡 Moderado: 0,90–0,99 &nbsp;|&nbsp; 🔴 Alto: ≥1,0</div>
+    </div>
+
+    <div class="class-bloco amarelo">
+      <div class="class-bloco-label">% Gordura Corporal — Guedes 1994 (Masculino 66 anos)</div>
+      <div class="class-bloco-titulo">⚠ ACIMA DO ESPERADO — 25,82%</div>
+      <div class="class-bloco-desc">Referência para homens 60+ anos: até 22%. Era 30,18% em 2022 — redução de 4,36pp. Meta: 14%.<br>🟢 Bom: &lt;22% &nbsp;|&nbsp; 🟡 Acima: 22–27% &nbsp;|&nbsp; 🔴 Obesidade: &gt;27%</div>
+    </div>
+  </div>
+
+  <!-- Status atual -->
+  <div class="card">
+    <div class="card-title">📊 Status Atual — Abr/2026</div>
+    <div class="mgrid">
+      <div class="mcard">
+        <div class="mcard-label">Peso</div>
+        <div class="mcard-value">86<span style="font-size:13px;font-weight:500">kg</span></div>
+        <div class="mcard-sub">Meta: 82kg · Início: 94,5kg</div>
+        <span class="pill pill-green">−8,5kg desde 2022</span>
+      </div>
+      <div class="mcard">
+        <div class="mcard-label">% Gordura</div>
+        <div class="mcard-value">25,8<span style="font-size:13px;font-weight:500">%</span></div>
+        <div class="mcard-sub">Início: 30,18%</div>
+        <span class="pill pill-green">−4,36pp desde 2022</span>
+      </div>
+      <div class="mcard" style="border-color:rgba(176,28,28,0.2)">
+        <div class="mcard-label">Cintura</div>
+        <div class="mcard-value" style="color:var(--vermelho)">98<span style="font-size:13px;font-weight:500">cm</span></div>
+        <div class="mcard-sub">Limite moderado: 94cm</div>
+        <span class="pill pill-red">+4cm desde dez/25 ⚠</span>
+      </div>
+      <div class="mcard">
+        <div class="mcard-label">IMC</div>
+        <div class="mcard-value">26,84</div>
+        <div class="mcard-sub">Era 29,50 em 2022</div>
+        <span class="pill pill-yellow">↓ Excesso de peso</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Composição visual -->
+  <div class="card">
+    <div class="card-title">⚖️ Composição Atual — Abr/2026</div>
+    <div class="seg-wrap">
+      <div>
+        <div class="seg-label-row">
+          <span class="seg-name">Massa Magra</span>
+          <span class="seg-value" style="color:var(--azul)">63,79 kg · 74,2%</span>
+        </div>
+        <div class="seg-bar-bg"><div class="seg-bar-fill" style="width:74%;background:var(--azul)"></div></div>
+      </div>
+      <div>
+        <div class="seg-label-row">
+          <span class="seg-name">Gordura Corporal</span>
+          <span class="seg-value" style="color:var(--amarelo)">22,21 kg · 25,8%</span>
+        </div>
+        <div class="seg-bar-bg"><div class="seg-bar-fill" style="width:26%;background:var(--amarelo)"></div></div>
+      </div>
+      <div>
+        <div class="seg-label-row">
+          <span class="seg-name">Gordura Excedente — Evolução</span>
+          <span class="seg-value" style="color:var(--verde)">↓ 16,62kg → 10,73kg</span>
+        </div>
+        <div class="seg-bar-bg">
+          <div class="seg-bar-fill" style="width:65%;background:linear-gradient(90deg,var(--verde),var(--amarelo))"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--cinza);margin-top:4px">
+          <span>Meta: 11,48kg</span><span>Atual: 10,73kg ✅</span><span>Início: 16,62kg</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- COMPOSIÇÃO -->
+<div class="sec" id="sec-composicao">
+
+  <div class="card">
+    <div class="card-title">📋 Comparativo Dez/25 × Abr/26</div>
+    <div class="comp-grid">
+      <div class="comp-col col1">
+        <div class="comp-label">Dez/2025 — Avaliação 2</div>
+        <div class="comp-row"><span class="comp-name">Peso</span><span class="comp-val">87kg</span></div>
+        <div class="comp-row"><span class="comp-name">% Gordura</span><span class="comp-val green">23,92%</span></div>
+        <div class="comp-row"><span class="comp-name">Massa Magra</span><span class="comp-val green">66,19kg</span></div>
+        <div class="comp-row"><span class="comp-name">Massa Gorda</span><span class="comp-val">20,81kg</span></div>
+        <div class="comp-row"><span class="comp-name">Cintura</span><span class="comp-val yellow">94cm</span></div>
+        <div class="comp-row"><span class="comp-name">RCQ</span><span class="comp-val yellow">0,90</span></div>
+        <div class="comp-row"><span class="comp-name">Gord. Excedente</span><span class="comp-val">9,33kg</span></div>
+      </div>
+      <div class="comp-col col2">
+        <div class="comp-label" style="color:var(--amarelo)">Abr/2026 — Atual ★</div>
+        <div class="comp-row"><span class="comp-name">Peso</span><span class="comp-val green">86kg</span></div>
+        <div class="comp-row"><span class="comp-name">% Gordura</span><span class="comp-val yellow">25,82%</span></div>
+        <div class="comp-row"><span class="comp-name">Massa Magra</span><span class="comp-val red">63,79kg ↓</span></div>
+        <div class="comp-row"><span class="comp-name">Massa Gorda</span><span class="comp-val yellow">22,21kg</span></div>
+        <div class="comp-row"><span class="comp-name">Cintura</span><span class="comp-val red">98cm ⚠</span></div>
+        <div class="comp-row"><span class="comp-name">RCQ</span><span class="comp-val yellow">0,95</span></div>
+        <div class="comp-row"><span class="comp-name">Gord. Excedente</span><span class="comp-val yellow">10,73kg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfico peso -->
+  <div class="card">
+    <div class="card-title">📉 Evolução do Peso — 3 Avaliações</div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 320 140" width="100%">
+        <defs>
+          <linearGradient id="gPeso" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2D5A2D" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#2D5A2D" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="38" y1="18" x2="300" y2="18" class="grid-line"/>
+        <line x1="38" y1="55" x2="300" y2="55" class="grid-line"/>
+        <line x1="38" y1="90" x2="300" y2="90" class="grid-line"/>
+        <line x1="38" y1="118" x2="300" y2="118" class="grid-line"/>
+        <text x="34" y="21" fill="#999" font-size="8" text-anchor="end">95</text>
+        <text x="34" y="58" fill="#999" font-size="8" text-anchor="end">90</text>
+        <text x="34" y="93" fill="#999" font-size="8" text-anchor="end">87</text>
+        <text x="34" y="121" fill="#999" font-size="8" text-anchor="end">84</text>
+        <polygon points="70,22 180,90 280,100 280,128 70,128" fill="url(#gPeso)"/>
+        <polyline points="70,22 180,90 280,100" fill="none" stroke="#2D5A2D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="70" cy="22" r="5" fill="#B01C1C"/>
+        <circle cx="180" cy="90" r="5" fill="#2D5A2D"/>
+        <circle cx="280" cy="100" r="6" fill="#fff" stroke="#2D5A2D" stroke-width="2.5"/>
+        <text x="70" y="13" fill="#B01C1C" font-size="9.5" text-anchor="middle" font-weight="700">94,5kg</text>
+        <text x="180" y="81" fill="#2D5A2D" font-size="9.5" text-anchor="middle" font-weight="700">87kg</text>
+        <text x="280" y="91" fill="#2D5A2D" font-size="9.5" text-anchor="middle" font-weight="700">86kg</text>
+        <text x="70" y="132" fill="#999" font-size="8" text-anchor="middle">Nov/22</text>
+        <text x="180" y="132" fill="#999" font-size="8" text-anchor="middle">Dez/25</text>
+        <text x="280" y="132" fill="#2D5A2D" font-size="8" font-weight="700" text-anchor="middle">Abr/26 ★</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Gráfico cintura com alerta -->
+  <div class="card">
+    <div class="card-title">⚠️ Evolução da Cintura — Atenção Redobrada!</div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 320 145" width="100%">
+        <defs>
+          <linearGradient id="gCint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#B01C1C" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#B01C1C" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <!-- linha risco alto 102cm -->
+        <line x1="38" y1="28" x2="300" y2="28" stroke="#B01C1C" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="302" y="31" fill="#B01C1C" font-size="7.5">102cm</text>
+        <!-- linha risco moderado 94cm -->
+        <line x1="38" y1="78" x2="300" y2="78" stroke="#B8720C" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="302" y="81" fill="#B8720C" font-size="7.5">94cm</text>
+        <line x1="38" y1="18" x2="300" y2="18" class="grid-line"/>
+        <line x1="38" y1="110" x2="300" y2="110" class="grid-line"/>
+        <text x="34" y="21" fill="#999" font-size="8" text-anchor="end">106</text>
+        <text x="34" y="113" fill="#999" font-size="8" text-anchor="end">93</text>
+        <polygon points="70,20 180,78 280,52 280,130 70,130" fill="url(#gCint)"/>
+        <polyline points="70,20 180,78 280,52" fill="none" stroke="#B01C1C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="70" cy="20" r="5" fill="#B01C1C"/>
+        <circle cx="180" cy="78" r="5" fill="#2D5A2D"/>
+        <circle cx="280" cy="52" r="6" fill="#fff" stroke="#B8720C" stroke-width="2.5"/>
+        <text x="70" y="11" fill="#B01C1C" font-size="9.5" text-anchor="middle" font-weight="700">105cm</text>
+        <text x="180" y="69" fill="#2D5A2D" font-size="9.5" text-anchor="middle" font-weight="700">94cm</text>
+        <text x="280" y="43" fill="#B8720C" font-size="9.5" text-anchor="middle" font-weight="700">98cm ⚠</text>
+        <text x="70" y="135" fill="#999" font-size="8" text-anchor="middle">Nov/22</text>
+        <text x="180" y="135" fill="#999" font-size="8" text-anchor="middle">Dez/25</text>
+        <text x="280" y="135" fill="#B8720C" font-size="8" font-weight="700" text-anchor="middle">Abr/26 ⚠</text>
+      </svg>
+    </div>
+    <p style="font-size:10px;color:var(--amarelo);font-weight:600;margin-top:6px">⚠ Após grande redução (105→94cm), a cintura subiu 4cm na última avaliação. Ajuste de programa necessário.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📏 Perimetria Comparada (Dez/25 × Abr/26)</div>
+    <table class="ptable">
+      <thead><tr><th>Medida</th><th>Dez/25</th><th>Abr/26</th><th>Variação</th></tr></thead>
+      <tbody>
+        <tr><td>Cintura</td><td style="color:var(--amarelo)">94cm</td><td style="color:var(--vermelho)">98cm</td><td class="red">+4cm ⚠</td></tr>
+        <tr><td>Abdômen</td><td>103,5cm</td><td>104cm</td><td class="yellow">+0,5cm</td></tr>
+        <tr><td>Anca</td><td>105cm</td><td>103cm</td><td class="green">−2cm ✅</td></tr>
+        <tr><td>Braço Esq.</td><td>32cm</td><td>31cm</td><td class="yellow">−1cm</td></tr>
+        <tr><td>Braço Dir.</td><td>33,5cm</td><td>32,5cm</td><td class="yellow">−1cm</td></tr>
+        <tr><td>Coxa Esq.</td><td>54cm</td><td>52cm</td><td class="yellow">−2cm</td></tr>
+        <tr><td>Coxa Dir.</td><td>55cm</td><td>53cm</td><td class="yellow">−2cm</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:10px;color:var(--cinza);margin-top:8px">Redução generalizada de membros pode indicar perda de massa magra — confirma queda de 2,4kg de músculo.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 Dobras Cutâneas (Dez/25 × Abr/26)</div>
+    <table class="ptable">
+      <thead><tr><th>Dobra</th><th>Dez/25</th><th>Abr/26</th><th>Variação</th></tr></thead>
+      <tbody>
+        <tr><td>Tricipital</td><td>11mm</td><td>12mm</td><td class="yellow">+1mm</td></tr>
+        <tr><td>Supra-ilíaca</td><td>34mm</td><td>38mm</td><td class="red">+4mm ⚠</td></tr>
+        <tr><td>Abdominal</td><td>33mm</td><td>40mm</td><td class="red">+7mm ⚠</td></tr>
+        <tr><td><strong>Soma total</strong></td><td><strong>78mm</strong></td><td><strong>90mm</strong></td><td class="red"><strong>+12mm ⚠</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:10px;color:var(--vermelho);font-weight:600;margin-top:8px">Aumento de 12mm nas dobras — gordura subcutânea aumentou, especialmente abdominal (+7mm).</p>
+  </div>
+
+</div>
+
+<!-- CLASSIFICAÇÕES -->
+<div class="sec" id="sec-classificacoes">
+  <div class="card">
+    <div class="card-title">🚦 Classificações Clínicas Completas — Abr/2026</div>
+
+    <div class="class-bloco amarelo">
+      <div class="class-bloco-label">🎯 Circunferência da Cintura — OMS (Masculino)</div>
+      <div class="class-bloco-titulo">⚠ RISCO MODERADO — 98cm</div>
+      <div class="class-bloco-desc">
+        🟢 Normal: &lt;94cm &nbsp;|&nbsp; 🟡 Risco moderado: 94–102cm &nbsp;|&nbsp; 🔴 Risco alto: &gt;102cm<br><br>
+        José Márcio saiu de <strong>105cm (2022)</strong> para <strong>94cm (dez/25)</strong> — grande conquista. Mas em abr/26 voltou a <strong>98cm</strong>. Está em zona amarela, 4cm abaixo do risco alto.
+      </div>
+    </div>
+    <div class="sem-dots" style="margin:10px 0 4px">
+      <div class="sem-dot green"></div>
+      <div class="sem-dot yellow on"></div>
+      <div class="sem-dot red"></div>
+      <span class="sem-label yellow">RISCO MODERADO — 98cm</span>
+    </div>
+    <div class="progress-labels"><span>Normal &lt;94cm</span><span>98cm atual</span><span>Risco alto &gt;102cm</span></div>
+    <div class="progress-bg"><div class="progress-fill" style="width:50%;background:linear-gradient(90deg,var(--amarelo),var(--vermelho))"></div></div>
+
+    <div class="class-bloco amarelo" style="margin-top:14px">
+      <div class="class-bloco-label">⚖️ IMC — OMS</div>
+      <div class="class-bloco-titulo">⚠ EXCESSO DE PESO — IMC 26,84</div>
+      <div class="class-bloco-desc">Era <strong>29,50 (2022)</strong> — próximo da Obesidade Grau I. Hoje em 26,84 — melhora real em 3,5 anos.<br>🟢 Normal: &lt;24,9 &nbsp;|&nbsp; 🟡 Excesso: 25–29,9 &nbsp;|&nbsp; 🔴 Obesidade: ≥30</div>
+    </div>
+
+    <div class="class-bloco amarelo" style="margin-top:4px">
+      <div class="class-bloco-label">📐 RCQ</div>
+      <div class="class-bloco-titulo">⚠ RISCO MODERADO — RCQ 0,95</div>
+      <div class="class-bloco-desc">Era 0,90 em dez/25 — no limite Baixo/Moderado. Voltou a 0,95 em abr/26.<br>🟢 Baixo: &lt;0,90 &nbsp;|&nbsp; 🟡 Moderado: 0,90–0,99 &nbsp;|&nbsp; 🔴 Alto: ≥1,0</div>
+    </div>
+
+    <div class="class-bloco amarelo" style="margin-top:4px">
+      <div class="class-bloco-label">🔥 % Gordura — Guedes 1994 (Masculino 60+ anos)</div>
+      <div class="class-bloco-titulo">⚠ ACIMA DO ESPERADO — 25,82%</div>
+      <div class="class-bloco-desc">Era <strong>30,18% (2022)</strong> — acima do limite. Melhorou para 23,92% em dez/25, mas subiu para 25,82% agora.<br>🟢 Bom: &lt;22% &nbsp;|&nbsp; 🟡 Acima: 22–27% &nbsp;|&nbsp; 🔴 Obesidade: &gt;27%</div>
+    </div>
+  </div>
+</div>
+
+<!-- EVOLUÇÃO -->
+<div class="sec" id="sec-evolucao">
+  <div class="card">
+    <div class="card-title">📋 Histórico Completo</div>
+    <div style="overflow-x:auto">
+      <table class="ptable">
+        <thead><tr><th>Data</th><th>Peso</th><th>%G</th><th>M.Magra</th><th>Cintura</th><th>IMC</th><th>RCQ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Nov/22</td><td style="color:var(--vermelho)">94,5kg</td>
+            <td style="color:var(--vermelho)">30,18%</td><td>65,98kg</td>
+            <td style="color:var(--vermelho)">105cm</td>
+            <td style="color:var(--vermelho)">29,50</td>
+            <td style="color:var(--amarelo)">0,97</td>
+          </tr>
+          <tr>
+            <td>Dez/25</td><td style="color:var(--verde)">87kg</td>
+            <td style="color:var(--verde)">23,92%</td>
+            <td style="color:var(--verde)">66,19kg</td>
+            <td style="color:var(--amarelo)">94cm</td>
+            <td style="color:var(--amarelo)">27,15</td>
+            <td style="color:var(--amarelo)">0,90</td>
+          </tr>
+          <tr>
+            <td>Abr/26 ★</td><td style="color:var(--verde)">86kg</td>
+            <td style="color:var(--amarelo)">25,82%</td>
+            <td style="color:var(--vermelho)">63,79kg</td>
+            <td style="color:var(--vermelho)">98cm ⚠</td>
+            <td style="color:var(--amarelo)">26,84</td>
+            <td style="color:var(--amarelo)">0,95</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⏱ Linha do Tempo</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-date">Novembro 2022 — Avaliação 1</div>
+        <div class="tl-title">Diagnóstico inicial — cintura crítica e próximo da obesidade</div>
+        <div class="tl-chips">
+          <span class="chip" style="color:var(--vermelho)">Peso <strong>94,5kg</strong></span>
+          <span class="chip" style="color:var(--vermelho)">%G <strong>30,18%</strong></span>
+          <span class="chip" style="color:var(--vermelho)">Cintura <strong>105cm</strong></span>
+          <span class="chip" style="color:var(--vermelho)">IMC <strong>29,50</strong></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+        <div class="tl-date">Dezembro 2025 — Avaliação 2 · Melhor resultado</div>
+        <div class="tl-title" style="color:var(--verde)">Pico de evolução — cintura no limite da zona verde</div>
+        <div class="tl-chips">
+          <span class="chip" style="color:var(--verde)">Peso <strong>87kg</strong></span>
+          <span class="chip" style="color:var(--verde)">%G <strong>23,92%</strong></span>
+          <span class="chip" style="color:var(--amarelo)">Cintura <strong>94cm</strong></span>
+          <span class="chip" style="color:var(--verde)">M.Magra <strong>66,19kg</strong></span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot now"></div>
+        <div class="tl-date">Abril 2026 — Avaliação Atual ★</div>
+        <div class="tl-title" style="color:var(--amarelo)">Leve regressão — cintura e gordura subiram. Ajuste necessário.</div>
+        <div class="tl-chips">
+          <span class="chip">Peso <strong>86kg</strong></span>
+          <span class="chip" style="color:var(--amarelo)">%G <strong>25,82%</strong></span>
+          <span class="chip" style="color:var(--vermelho)">Cintura <strong>98cm ⚠</strong></span>
+          <span class="chip" style="color:var(--vermelho)">M.Magra <strong>63,79kg ↓</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONQUISTAS -->
+<div class="sec" id="sec-conquistas">
+  <div class="card">
+    <div class="card-title">🏆 Conquistas desde Nov/2022</div>
+
+    <div class="conquista">
+      <div class="c-icon">⚖️</div>
+      <div class="c-body"><h3>Perda de Peso Total</h3><p>Redução consistente em 3,5 anos</p></div>
+      <div class="c-delta"><div class="c-big">−8,5kg</div><div class="c-sub">94,5 → 86kg</div></div>
+    </div>
+
+    <div class="conquista">
+      <div class="c-icon">🔥</div>
+      <div class="c-body"><h3>Gordura Eliminada</h3><p>Perda expressiva de gordura corporal</p></div>
+      <div class="c-delta"><div class="c-big">−6,31kg</div><div class="c-sub">28,52 → 22,21kg</div></div>
+    </div>
+
+    <div class="conquista">
+      <div class="c-icon">📏</div>
+      <div class="c-body"><h3>Redução da Cintura</h3><p>Saiu da zona crítica — grande conquista</p></div>
+      <div class="c-delta"><div class="c-big">−7cm</div><div class="c-sub">105 → 98cm</div></div>
+    </div>
+
+    <div class="conquista">
+      <div class="c-icon">🎯</div>
+      <div class="c-body"><h3>Gordura Excedente</h3><p>Redução expressiva do excesso</p></div>
+      <div class="c-delta"><div class="c-big">−5,89kg</div><div class="c-sub">16,62 → 10,73kg</div></div>
+    </div>
+
+    <div class="conquista">
+      <div class="c-icon">📊</div>
+      <div class="c-body"><h3>% Gordura</h3><p>Saiu da faixa de obesidade</p></div>
+      <div class="c-delta"><div class="c-big">−4,36pp</div><div class="c-sub">30,18 → 25,82%</div></div>
+    </div>
+
+    <div class="conquista">
+      <div class="c-icon">📈</div>
+      <div class="c-body"><h3>IMC</h3><p>Saiu da borda da Obesidade Grau I</p></div>
+      <div class="c-delta"><div class="c-big">−2,66</div><div class="c-sub">29,50 → 26,84</div></div>
+    </div>
+
+  </div>
+
+  <div class="card" style="border-color:rgba(176,28,28,0.3)">
+    <div class="card-title" style="color:var(--vermelho)">🎯 Prioridades — Jul/2026</div>
+    <div class="meta-item">
+      <div class="c-icon">📏</div>
+      <div class="meta-body"><h3>Voltar a 94cm de cintura</h3><p>Retornar ao melhor resultado de dez/25. Faltam 4cm.</p></div>
+      <div class="meta-num" style="color:var(--vermelho)">−4cm</div>
+    </div>
+    <div class="meta-item">
+      <div class="c-icon">💪</div>
+      <div class="meta-body"><h3>Recuperar massa magra</h3><p>Voltou a 63,79kg — era 66,19kg em dez/25. Faltam 2,4kg.</p></div>
+      <div class="meta-num" style="color:var(--vermelho)">+2,4kg</div>
+    </div>
+    <div class="meta-item">
+      <div class="c-icon">⚖️</div>
+      <div class="meta-body"><h3>Peso meta: 82kg</h3><p>Faltam 4kg para o peso proposto.</p></div>
+      <div class="meta-num">−4kg</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p><strong>Sistema Vitalidade Inteligente 40+™</strong><br>
+  Sherley Ferreira · Educação Física · Mestre em Nutrição<br>
+  Método Fit360™ · Dados: MFIT Personal · Protocolo Guedes 1994</p>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
